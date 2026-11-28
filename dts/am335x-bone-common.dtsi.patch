@@ -1,0 +1,51 @@
+diff --git a/arch/arm/boot/dts/am335x-bone-common.dtsi b/arch/arm/boot/dts/am335x-bone-common.dtsi
+index ae9c55779c30..f4c179e16306 100644
+--- a/arch/arm/boot/dts/am335x-bone-common.dtsi
++++ b/arch/arm/boot/dts/am335x-bone-common.dtsi
+@@ -53,6 +53,10 @@
+ 			default-state = "off";
+ 		};
+ 	};
++	my-leds {
++		compatible = "my-led";
++		led-number = <0x38>;
++	};
+ 
+ 	vmmcsd_fixed: fixedregulator0 {
+ 		compatible = "regulator-fixed";
+@@ -331,6 +335,18 @@
+ 			reg = <0 0x100>;
+ 		};
+ 	};
++
++	ssd1306: oled@3c {
++		compatible = "solomon,ssd1306fb-i2c";
++		reg = <0x3c>;
++		solomon,width = <128>;
++		solomon,height = <64>;        /* hoặc 32 tùy module */
++		solomon,page-offset = <0>;    /* driver mặc định là 1 nếu không khai báo */
++		// solomon,com-lrremap;
++		solomon,com-invdir;
++		/* solomon,com-offset = <32>; */  /* chỉ dùng cho panel 64x32 / một số 128x32 */
++		/* reset-gpios = <&gpioX Y GPIO_ACTIVE_LOW>; */  /* nếu module có chân RES nối ra */
++	};
+ };
+ 
+ 
+@@ -524,4 +540,16 @@
+ 			dir-changeable;
+ 		};
+ 	};
++
++	i2c_dummy: i2c@49607899 {
++		compatible = "dummy_adap";
++		clock-frequency = <100000>;	/* 0x186a0 trong patch cũ */
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		my_dummy@40 {
++			compatible = "dummy_device";
++			reg = <0x40>;
++		};
++	};
+ };
